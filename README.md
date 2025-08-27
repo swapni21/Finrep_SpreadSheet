@@ -1,36 +1,152 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Financial Spreadsheet Application
 
-## Getting Started
+A web-based spreadsheet application designed for financial data analysis and visualization. Built with Next.js, TypeScript, and Handsontable, this application provides a powerful interface for analyzing financial statements and managing financial data with advanced formula capabilities. **Features a completely custom-built formula parser with specialized financial functions built from scratch**.
 
-First, run the development server:
+## 🎯 Features
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+### Core Functionality
+- **Multi-Sheet Support**: Navigate between different financial statements with tabbed interface
+- **Custom Formula Engine**: Completely custom-built formula parser for complex calculations
+- **Advanced Cell Formatting**: Support for currency, percentage, number, and text formats
+- **Cross-Sheet References**: Formulas can reference cells across different sheets
+- **Keyboard Navigation**: Full keyboard support for efficient data entry
+- **Google Sheets-style Column Headers**: A, B, C... Z, AA, AB, AC... column numbering
+- **Full Row/Column Selection**: Click on row/column headers to select entire rows/columns
+
+### Custom Formula Parser & Financial Functions
+Our application includes a **completely custom-built formula parser** written from scratch that provides specialized financial functions for advanced data analysis and formatting. This parser handles all formula evaluation, dependency tracking, and custom function implementation without relying on external formula engines.
+
+#### **Available Custom Functions:**
+
+**1. SCALE Function** - Automatically scale numbers to thousands (K), millions (M), billions (B)
+- `=SCALE(A1, "k")` - Scale to thousands (1,500 → 1.5K)
+- `=SCALE(A1, "m")` - Scale to millions (1,500,000 → 1.5M)
+- `=SCALE(A1, "b")` - Scale to billions (1,500,000,000 → 1.5B)
+
+**2. FORMAT_NUMBER Function** - Advanced number formatting with multiple currency and regional formats
+- `=FORMAT_NUMBER(A1, "currency")` - USD formatting ($1,234.56)
+- `=FORMAT_NUMBER(A1, "inr")` - Indian Rupee formatting (₹1,23,456.78)
+- `=FORMAT_NUMBER(A1, "percent")` - Percentage formatting (12.34%)
+- `=FORMAT_NUMBER(A1, "lakhs")` - Indian Lakhs (1.50 Lakhs)
+- `=FORMAT_NUMBER(A1, "crores")` - Indian Crores (1.50 Crores)
+
+**3. AUTO_SCALE Function** - Intelligent automatic scaling based on value magnitude
+- Automatically detects the best scale (K, M, B) for any number
+- `=AUTO_SCALE(A1)` - Automatically scales 1500000 to 1.5M
+
+#### **Custom Formula Parser Features:**
+- **Complete Custom Implementation**: Built from scratch without external dependencies
+- **Dependency Tracking**: Intelligent tracking of cell dependencies for automatic recalculation
+- **Cross-Sheet References**: Full support for referencing cells across different sheets
+- **Real-time Evaluation**: Instant formula calculation and updates
+- **Error Handling**: Comprehensive error detection and user-friendly error messages
+- **Formula Caching**: Performance optimization with intelligent caching
+- **Type Safety**: Built-in validation for function parameters
+- **Circular Reference Detection**: Prevents infinite loops in formula calculations
+
+
+
+### Advanced Features
+- **Rich Text Formatting**: Bold, italic, underline, and text alignment
+- **Cell Styling**: Text colors (Black, Red, Green, Blue, Orange)
+- **Background Colors**: Fill colors (Yellow, Light Green, Light Blue, Light Gray)
+- **Cell Merging**: Merge and unmerge cells for better data presentation
+- **Dynamic Sheet Management**: Add and delete sheets as needed
+- **Formula Bar**: Real-time formula editing and display
+- **Clean Interface**: Professional spreadsheet interface similar to Google Sheets
+
+## 🚀 Getting Started
+
+### Prerequisites
+- Node.js 18+ 
+- npm or yarn
+
+### Installation
+
+1. **Clone the repository**
+   ```bash
+   git clone <repository-url>
+   cd finrep_spreadsheet
+   ```
+
+2. **Install dependencies**
+   ```bash
+   npm install
+   ```
+
+3. **Run the development server**
+   ```bash
+   npm run dev
+   ```
+
+4. **Open your browser**
+   Navigate to [http://localhost:3000](http://localhost:3000)
+
+
+
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### Building for Production
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm run build
+npm start
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 🛠️ Tech Stack
 
-## Learn More
+- **Frontend Framework**: Next.js 15 with App Router
+- **Language**: TypeScript
+- **State Management**: Zustand
+- **Spreadsheet Engine**: Handsontable
+- **Custom Formula Parser**: Completely custom-built from scratch with specialized financial functions
+- **Styling**: Tailwind CSS
+- **Package Manager**: npm
 
-To learn more about Next.js, take a look at the following resources:
+## Data Structure
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Cell Interface
+```typescript
+interface Cell {
+  value?: string | number | null;
+  computed?: string | number | null;
+  formula?: string;
+  style?: CellStyle;
+  format?: NumberFormat;
+  comment?: string;
+  metadata?: Record<string, any>;
+  merge?: MergeInfo;
+}
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Sheet Interface
+```typescript
+interface Sheet {
+  id: string;
+  name: string;
+  data: Cell[][];
+}
+```
 
-## Deploy on Vercel
+## 📄 License
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+
+## 🚀 Future Enhancements
+
+- [x] Custom financial functions (SCALE, FORMAT_NUMBER)
+- [x] Google Sheets-style column headers
+- [x] Full row/column selection
+- [x] Advanced cell formatting and styling
+- [x] Cell merging functionality
+- [ ] Data import/export functionality
+- [ ] Advanced conditional formatting
+- [ ] Additional custom financial functions
+- [ ] Data validation rules
+- [ ] Undo/redo functionality
+- [ ] Mobile responsiveness improvements
+- [ ] Performance optimizations for large datasets
+- [ ] Side panel for cell details
+- [ ] Enhanced tabbed navigation

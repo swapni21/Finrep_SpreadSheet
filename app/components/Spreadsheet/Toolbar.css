@@ -1,0 +1,316 @@
+/* Toolbar Styles */
+.toolbar-container {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-bottom: 2px solid #e2e8f0;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  position: relative;
+  z-index: 10000;
+}
+
+.toolbar-button {
+  background: white;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  padding: 8px 12px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #374151;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  position: relative;
+  z-index: 10001;
+}
+
+.toolbar-button:hover {
+  background: #f9fafb;
+  border-color: #9ca3af;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.toolbar-button:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.toolbar-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Formula Bar */
+.formula-bar {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 12px;
+  margin-bottom: 16px;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.06);
+}
+
+.formula-input {
+  background: white;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  padding: 8px 12px;
+  font-size: 14px;
+  width: 100%;
+  transition: border-color 0.2s ease;
+}
+
+.formula-input:focus {
+  outline: none;
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+/* Format Groups */
+.format-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 0;
+  border-right: 1px solid #e5e7eb;
+  padding-right: 16px;
+  margin-right: 16px;
+}
+
+.format-group:last-child {
+  border-right: none;
+  padding-right: 0;
+  margin-right: 0;
+}
+
+/* Select Dropdowns */
+.toolbar-select {
+  background: white;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  padding: 8px 12px;
+  font-size: 14px;
+  color: #374151;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  min-width: 120px;
+}
+
+.toolbar-select:hover {
+  border-color: #9ca3af;
+}
+
+.toolbar-select:focus {
+  outline: none;
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+/* Formula Examples */
+.formula-examples {
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  border-radius: 8px;
+  padding: 16px;
+  margin-top: 16px;
+}
+
+.formula-example-button {
+  background: #dbeafe;
+  border: 1px solid #93c5fd;
+  border-radius: 6px;
+  padding: 6px 12px;
+  font-size: 12px;
+  color: #1e40af;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  margin: 2px;
+}
+
+.formula-example-button:hover {
+  background: #bfdbfe;
+  border-color: #3b82f6;
+  transform: translateY(-1px);
+}
+
+/* Loading State */
+.loading-indicator {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #6b7280;
+  font-size: 14px;
+  margin-top: 8px;
+}
+
+.spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid #e5e7eb;
+  border-top: 2px solid #3b82f6;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .toolbar-container {
+    padding: 8px;
+  }
+  
+  .format-group {
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  
+  .toolbar-button {
+    padding: 6px 8px;
+    font-size: 12px;
+  }
+  
+  .toolbar-select {
+    min-width: 100px;
+    font-size: 12px;
+  }
+}
+
+/* Handsontable Custom Styles */
+.htBold {
+  font-weight: bold !important;
+}
+
+.htItalic {
+  font-style: italic !important;
+}
+
+.htUnderline {
+  text-decoration: underline !important;
+}
+
+.htLeft {
+  text-align: left !important;
+}
+
+.htCenter {
+  text-align: center !important;
+}
+
+.htRight {
+  text-align: right !important;
+}
+
+.htTxt-black {
+  color: #000000 !important;
+}
+
+.htTxt-red {
+  color: #dc2626 !important;
+}
+
+.htTxt-green {
+  color: #16a34a !important;
+}
+
+.htTxt-blue {
+  color: #2563eb !important;
+}
+
+.htTxt-orange {
+  color: #ea580c !important;
+}
+
+.htBg-yellow {
+  background-color: #fef3c7 !important;
+}
+
+.htBg-lightgreen {
+  background-color: #dcfce7 !important;
+}
+
+.htBg-lightblue {
+  background-color: #dbeafe !important;
+}
+
+.htBg-lightgray {
+  background-color: #f3f4f6 !important;
+}
+
+/* Dropdown Styles */
+.number-dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  margin-top: 4px;
+  background: white;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+  z-index: 10001;
+  min-width: 220px;
+  max-width: 280px;
+  overflow: hidden;
+  pointer-events: auto;
+}
+
+.dropdown-section {
+  padding: 12px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.dropdown-section:last-child {
+  border-bottom: none;
+}
+
+.dropdown-section-title {
+  font-size: 11px;
+  font-weight: 600;
+  color: #6b7280;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 8px;
+}
+
+.dropdown-option {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 8px 12px;
+  font-size: 13px;
+  color: #374151;
+  background: none;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.dropdown-option:hover {
+  background-color: #f3f4f6;
+  color: #1f2937;
+}
+
+.dropdown-option:active {
+  background-color: #e5e7eb;
+}
+
+.dropdown-option .example {
+  color: #6b7280;
+  font-size: 11px;
+  margin-left: 8px;
+}
+
+/* Number dropdown button specific styling */
+.number-dropdown-button {
+  position: relative;
+  z-index: 10002;
+}
+
+.number-dropdown-container {
+  position: relative;
+  z-index: 10002;
+}
